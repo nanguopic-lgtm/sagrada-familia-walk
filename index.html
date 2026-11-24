@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#171914">
+<title>圣家堂 · 光之中殿 | 三维建筑漫游</title>
+<link rel="icon" type="image/svg+xml" href="./assets/rose-icon.svg"><link rel="stylesheet" href="./style.css">
+</head><body>
+<main id="experience">
+  <div id="world" aria-label="三维圣家堂，拖动环视，W A S D 行走"></div>
+  <div class="shade"></div>
+  <header class="bar chrome"><div class="brand"><img src="./assets/rose-icon.svg" alt=""><div><b lang="ca">Sagrada Família</b><span>巴塞罗那 · 圣家堂三维漫游</span></div></div>
+    <nav class="utilities" aria-label="显示与声音"><button id="sound" aria-label="开启管风琴" aria-pressed="false" title="管风琴"><i data-icon="sound"></i></button><button id="full" aria-label="进入全屏" title="全屏"><i data-icon="full"></i></button><button id="hide" aria-label="隐藏界面" title="隐藏界面 H"><i data-icon="eye"></i></button><button id="info" aria-label="参观说明与资料" title="参观说明"><i data-icon="info"></i></button></nav>
+  </header>
+  <div id="loading" role="status"><span class="loader"></span><span id="load-text">正在构建中殿与彩窗…</span><button id="retry" hidden>重新载入</button></div>
+  <div class="foot chrome">
+    <section class="scene-row"><div class="site-name"><div class="place-ca" lang="ca" id="place-ca">Nau central</div><h1 id="place">中央大殿</h1><div class="sight-tools"><button id="detail-view" type="button">仰望穹顶</button><button id="reverse-view" type="button" hidden>回望中殿</button></div></div>
+      <section class="solar" aria-label="模拟日照"><div class="solar-head"><span><i data-icon="sun"></i>日照</span><button type="button" id="play" title="播放日照变化" aria-label="播放日照变化" aria-pressed="false"><i data-icon="play"></i></button><output id="clock" for="hour">16:45</output></div>
+      <input id="hour" type="range" min="480" max="1080" value="1005" step="1" aria-label="日照时刻"><div class="solar-ends"><button data-hour="480">晨光</button><button data-hour="780">正午</button><button data-hour="1080">夕照</button></div></section>
+    </section>
+    <div class="dock"><nav class="places" aria-label="步行前往"><button data-go="nave" aria-current="location"><span></span>中央大殿</button><button data-go="west-aisle"><span></span>西侧彩窗</button><button data-go="east-aisle"><span></span>东侧彩窗</button><button data-go="apse"><span></span>祭坛前</button></nav>
+      <div class="dock-right"><span class="gesture">拖动环视<span>·</span>WASD 行走</span><button class="map-button" id="map-open"><i data-icon="map"></i>平面图</button></div></div>
+  </div>
+  <div class="pad chrome" aria-label="行走方向"><button data-step="forward" aria-label="向前走">↑</button><button data-step="left" aria-label="向左走">←</button><button data-step="back" aria-label="向后走">↓</button><button data-step="right" aria-label="向右走">→</button></div>
+  <button id="restore" aria-label="显示界面" hidden><i data-icon="eye"></i></button>
+  <dialog id="map-dialog"><header><h2>空间平面图</h2><button data-close aria-label="关闭平面图">×</button></header><div id="floorplan"></div>
+    <div class="map-route"><label for="route">中殿至西窗</label><input id="route" type="range" min="0" max="100" step="1" value="0" aria-label="沿中殿至西窗行走"></div><div class="map-places"></div></dialog>
+  <dialog id="info-dialog"><header><h2>关于这座中殿</h2><button data-close aria-label="关闭说明">×</button></header>
+    <p>沿中殿走向彩窗，拖动画面看身边的柱列。方向键可以环视，W、A、S、D 可以步行。手机可以使用方向按钮。</p>
+    <p>中殿、两侧廊与祭坛前共享一个三维模型。日照时刻由你控制，点击播放可以观察一天中的变化。</p>
+    <h3>建筑与玻璃</h3><p>建筑比例参考圣家堂基金会的内部图册。西侧近窗有三层长窗，每层分为两组三扇。用几个拍摄角度对齐同一个窗洞，可以辨认石柱后面的玻璃。东侧的花窗和圆窗参考两组蓝绿色实拍窗列。</p>
+    <p>每个有资料的窗洞都按自身色块与铅线制作。当其他开间缺少可辨细节时，沿用同侧已记录的窗样。日照时刻用于观察光束的移动，未按某个拍摄日期校准。</p>
+    <div class="sources"><a href="https://sagradafamilia.org/en/the-booklets" target="_blank" rel="noopener">圣家堂建筑图册 ↗</a><a href="https://blog.sagradafamilia.org/en/stained-glass-light-colour-creation/" target="_blank" rel="noopener">基金会彩窗资料 ↗</a><a href="https://x.com/sagradafamilia/status/1019963298899546113" target="_blank" rel="noopener">西侧金绿色窗组 ↗</a><a href="https://x.com/sagradafamilia/status/855095258144747522" target="_blank" rel="noopener">受难侧红色窗组 ↗</a><a href="https://temples.org/temples/spain/sagrada-familia" target="_blank" rel="noopener">红色长窗细部 ↗</a><a href="https://x.com/sagradafamilia/status/1585233010370093057" target="_blank" rel="noopener">诞生侧蓝绿色窗组 ↗</a><a href="https://polyhaven.com/a/sandstone_blocks_05" target="_blank" rel="noopener">砂岩材质 ↗</a><a href="https://polyhaven.com/a/granite_tile" target="_blank" rel="noopener">花岗岩材质 ↗</a><a href="https://polyhaven.com/a/oak_veneer_01" target="_blank" rel="noopener">座椅木纹 ↗</a></div></dialog>
+</main><script type="module" src="./app.js"></script></body></html>
