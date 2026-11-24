@@ -1,6 +1,6 @@
 // World coordinates are metres. Y = 0 is a visitor's eye height on the nave floor.
 export const LANDMARKS = {
-  nave: {position:[-.15,0,-6.4], focus:[0,9.7,28.8]},
+  nave: {position:[0,0,-32], focus:[0,17.44,28.8]},
   'west-aisle': {position:[-17.18,0,4.62], focus:[-24.44,14.20,-11.71]},
   'east-aisle': {position:[12,0,0], focus:[22.83,21.64,-5.60]},
   apse: {position:[0,0,14.8], focus:[0,5.9,24.0]},
@@ -20,7 +20,7 @@ export function landmarkView(id,eye,aspect,progress) {
   const narrow=clamp((1.36-aspect)/.75,0,1);
   const view=sightline(eye,LANDMARKS[id].focus);
   if(id==='nave'){
-    view.hfov=88-22*narrow;
+    view.hfov=lerp(97,88,narrow);
   } else if (id==='west-aisle') {
     // Leave the rose on the right of the composition while looking down the
     // length of the choir. This is the very same point in the facade at every step.

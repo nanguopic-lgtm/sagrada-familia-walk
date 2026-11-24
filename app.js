@@ -82,8 +82,9 @@ el('detail-view').onclick=()=>{
 };
 el('reverse-view').onclick=()=>{
   if(!ready)return;
-  const [x,,z]=LANDMARKS.nave.position,west=displayId==='nave';
-  viewer.lookAt(west?LANDMARKS['west-aisle'].focus:[x,3,z]);
+  const west=displayId==='nave';
+  // From a side aisle, look across the central nave towards the crossing.
+  viewer.lookAt(west?LANDMARKS['west-aisle'].focus:[-.15,3,-6.4]);
   viewer.zoomBy((west?31:87)-viewer.getState().hfov);detail=west;sightLabels();
 };
 function go(id){
@@ -134,7 +135,7 @@ function drawPlan(){
   const outline=[[-23,-39],[23,-39],[23,24],[18,29],[11,34],[0,36],[-11,34],[-18,29],[-23,24]];
   path(outline,'#53584a',true,true);path(outline,'#aba998',false,true);
   for(const x of [-14.45,-7.5,7.5,14.45])for(let z=-35.27;z<18;z+=7.5){c.fillStyle='#b5ad97';c.beginPath();c.arc(px(x),py(z),1.7,0,Math.PI*2);c.fill();}
-  const captions={nave:[7,-15],'west-aisle':[-39,4.6],'east-aisle':[39,4.7],apse:[0,30]};
+  const captions={nave:[0,LANDMARKS.nave.position[2]-5.5],'west-aisle':[-39,4.6],'east-aisle':[39,4.7],apse:[0,30]};
   for(const [id,land] of Object.entries(LANDMARKS)){
     if(!names[id])continue;
     const [x,,z]=land.position;const [lx,lz]=captions[id];
