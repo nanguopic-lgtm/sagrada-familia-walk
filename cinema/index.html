@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#17221f"><title>圣家堂 · 光影漫游</title><link rel="icon" href="./oculus.svg" type="image/svg+xml"><link rel="stylesheet" href="./walk.css"></head>
+<body><main id="visit">
+  <canvas id="scene" aria-label="可从室外走进教堂的三维建筑，拖动环视"></canvas>
+  <div id="dissolve" aria-hidden="true"></div><div id="shot-title" hidden></div>
+  <header><img src="./oculus.svg" alt=""><div><small lang="ca">Basílica de la Sagrada Família</small><h1>圣家堂 · 光影漫游</h1></div></header>
+  <div id="status" role="status"><span></span><p id="message">正在载入建筑模型…</p><button id="retry" hidden>重新载入</button></div>
+  <nav class="controls" aria-label="参观控制">
+    <button id="tour" aria-pressed="false">播放镜头</button><button id="locations" aria-expanded="false" aria-controls="places">机位 <b>⌃</b></button>
+    <button id="fly" aria-pressed="false">飞行</button>
+    <button id="help" aria-expanded="false" aria-controls="guide" aria-label="操作说明">?</button>
+  </nav>
+  <div id="places" class="panel" hidden></div>
+  <section id="guide" class="panel" hidden><strong>漫游操作</strong><p>拖动画面环视，WASD 或方向键移动，滚轮调节视角。手机使用方向键步行，双指可缩放。</p><p>F 切换飞行，E 上升、Q 下降。再次点击已选位置可恢复该处的视角。</p><p class="source">周边地图 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap 贡献者</a> · <a href="./credits.html">地图、天空与建筑参考来源</a></p></section>
+  <div id="pad" aria-label="移动"><button data-key="w" aria-label="向前">↑</button><button data-key="a" aria-label="向左">←</button><button data-key="s" aria-label="向后">↓</button><button data-key="d" aria-label="向右">→</button></div>
+  <div id="altitude" hidden><button data-key="e" aria-label="上升">＋</button><button data-key="q" aria-label="下降">−</button></div>
+</main><script type="module" src="./walk.js?v=film1"></script></body></html>

@@ -1,0 +1,23 @@
+BARCELONA SITE AND SKY
+
+City footprints and street centrelines: © OpenStreetMap contributors, via OpenFreeMap and © OpenMapTiles. OSM source data and the derivative files city-fabric.bcn.gz and city-streets.bcn.gz are available under the Open Database License 1.0.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+https://openfreemap.org/
+https://openmaptiles.org/
+Source tile set: https://tiles.openfreemap.org/planet/20261122_124456_pt/{z}/{x}/{y}.pbf
+The feature data are clipped in a 1.95 km radius around the Sagrada Família. The outer footprint fabric is simplified in the distance. Heights include published values and estimates where generic heights occur. Window layouts, rooftop fittings, street planting and building colours are illustrative. Both derivative databases are downloadable as the original gzip files alongside this document. The demonstration city GLB and FBX include the same building geometry and are produced works derived from these data.
+
+Terrain silhouette: Mapzen Terrain Tiles, hosted by the AWS Open Data Registry. Contains SRTM data courtesy of the U.S. Geological Survey. Produced using Copernicus data and information funded by the European Union - EU-DEM layers.
+https://registry.opendata.aws/terrain-tiles/
+https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+The file barcelona-ridge.png stores four directional elevation profiles sampled from that DEM, at the visitor, 58 m, 115 m and 180 m eye levels above the local ground datum.
+
+Daylight dome: Kloofendal 38d Partly Cloudy (Pure Sky), Poly Haven, CC0.
+https://polyhaven.com/a/kloofendal_38d_partly_cloudy_puresky
+Evening dome: Evening Road 01 (Pure Sky), Poly Haven, CC0.
+https://polyhaven.com/a/evening_road_01_puresky
+These are photographic skies, not Barcelona site panoramas. The sky asset contains clouds only; the church, lake and city are rendered geometry. Both panorama hemispheres are cropped, scaled to a shared exposure and encoded logarithmically in WebP. The measured sun azimuth is aligned with the visitor's simulated sun.
+
+Local visual check of the basilica precinct: Institut Cartogràfic i Geològic de Catalunya (ICGC), colour territorial orthophoto 2025. The orthophoto is a local review reference and is not distributed in the web scene.
+https://www.icgc.cat/en/Geoinformation-and-Maps/Online-services-Geoservices/WMS-Orthoimages/WMS-Territorial-Orthophoto
