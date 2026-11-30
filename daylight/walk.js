@@ -3897,6 +3897,12 @@ vec3 paneLight(vec3 wp){
                         float along=a+(float(i)+.18+.64*jitter)*stepM;
                         vec3 pt=eyePos+ray*along;
                         vec3 beam=paneLight(pt);
+                        // Broad forward scatter must share the spectrum of the
+                        // daylight incident on this bay's limestone.
+                        float eastMorning=smoothstep(.10,.65,solarVector.x)*smoothstep(10.,16.,pt.x);
+                        vec3 mistColour=mix(vec3(1.29,.91,.29),vec3(.70,1.04,.72),smoothstep(11.,20.,pt.z));
+                        mistColour=mix(mistColour,vec3(.47,.87,1.11),smoothstep(20.,32.,pt.z));
+                        beam*=mix(vec3(1.),mistColour,eastMorning);
                         if(max(max(beam.r,beam.g),beam.b)<.005)continue;
                         vec4 sc=sunMatrix*vec4(pt,1.);vec3 uv=sc.xyz/sc.w;
                         float nearOccluder=unpackRGBAToDepth(texture2D(sunDepth,uv.xy))-uv.z;
@@ -4094,7 +4100,24 @@ sitePoint=(modelMatrix*vec4(transformed,1.)).xyz;`),r.fragmentShader=ah+m0+`vary
         float whiteWall=glory*centerWall*towardRoom*smoothstep(1.5,9.,wp.y)*(1.-smoothstep(36.,44.,wp.y));
         indirect+=whiteWall*vec3(1.02,.65,.31)*(.49+.31*facingPortal);
         float fill=1.04+.14*(1.-smoothstep(.35,1.65,dot(indirect,vec3(.2126,.7152,.0722))));
-        vec3 lit=diffuseColor.rgb*(fill*indirect+coloured*(1.-.94*sheltered)*(.11+2.05*sqrt(nToSun)*shade))+
+        vec3 incoming=fill*indirect+coloured*(1.-.94*sheltered)*(.11+2.05*sqrt(nToSun)*shade);
+        // Morning transmission along the eastern bank. The lower yellow-green
+        // panes pool honey on the close bays, with green and blue progressively
+        // replacing it on the southern bays. Multiply incident diffuse energy
+        // so the receiving marble keeps its joints, veins and normal response.
+        float morningSun=smoothstep(.101,.91,siteAM);
+        float eastArc=morningSun*smoothstep(9.7,14.3,local.x)*(1.-smoothstep(23.7,26.0,local.x))*
+                      smoothstep(-41.2,-38.8,local.z)*(1.-smoothstep(.0,9.,local.z))*
+                      (1.-smoothstep(23.,31.,wp.y));
+        float northing=-local.z;
+        vec3 chroma=mix(vec3(1.86,.78,.065),vec3(.70,1.16,.43),smoothstep(11.0,20.0,northing));
+        chroma=mix(chroma,vec3(.27,.79,1.52),smoothstep(20.,32.,northing));
+        vec3 bankLit=incoming*chroma;
+        const vec3 energyWeights=vec3(.2126,.7152,.0722);
+        float oldEnergy=dot(incoming,energyWeights);
+        bankLit*=min(1.,oldEnergy/max(.0001,dot(bankLit,energyWeights)));
+        incoming=mix(incoming,bankLit,eastArc);
+        vec3 lit=diffuseColor.rgb*incoming+
                  reflectedLight.directSpecular+reflectedLight.indirectSpecular+totalEmissiveRadiance;
         ${s?"lit*=vec3(.86,.92,.98);":""}
         ${n?`if(mirrorMix>.0 && wp.y<.16 && nw.y>.84){
