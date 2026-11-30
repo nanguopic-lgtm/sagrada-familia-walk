@@ -1,0 +1,29 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;font-family:"Microsoft YaHei UI","PingFang SC",sans-serif;color:#f6f1e5;background:#18231f}
+html,body,#visit,#scene{height:100%;width:100%;margin:0;overflow:hidden}
+#scene{display:block;touch-action:none;cursor:grab;background:#d5d9d2}
+#scene:active{cursor:grabbing}
+header{position:absolute;left:max(19px,env(safe-area-inset-left));top:max(18px,env(safe-area-inset-top));display:flex;align-items:center;gap:10px;padding:10px 15px 10px 10px;background:#18231fe8;border:1px solid #c4ae802b;border-radius:3px;pointer-events:none}
+header img{width:34px;height:34px}
+header small{display:block;font:italic 13px Georgia,serif;color:#decaa0}
+h1{font:500 16px "Songti SC","Microsoft YaHei UI",serif;letter-spacing:.09em;margin:4px 0 0}
+#status{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;background:#17241f;color:#dfd4bb;font-size:14px;letter-spacing:.1em}
+#status span{width:65px;height:2px;background:linear-gradient(90deg,transparent,#e0bd76,transparent);animation:loading 1.3s ease-in-out infinite alternate}
+@keyframes loading{to{transform:scaleX(.35);opacity:.45}}
+button{font:inherit;cursor:pointer;touch-action:manipulation;color:inherit}
+.controls,.panel,#pad,#altitude{position:absolute;bottom:max(20px,env(safe-area-inset-bottom));background:#17241fef;border:1px solid #c4ae804a;border-radius:4px;box-shadow:0 3px 16px #12130e22}
+.controls,.panel{left:max(19px,env(safe-area-inset-left))}
+.controls{display:flex;align-items:center;padding:3px}
+.controls button,#pad button,#altitude button{border:0;background:transparent;padding:10px 13px;font-size:13px;min-height:38px}
+.controls button+button{border-left:1px solid #e8d09e35}
+.controls b{color:#d3ae71;margin-left:8px}
+button:is(:focus-visible,:hover),button[aria-pressed=true],button[aria-current=location]{color:#f0cb8a;background:#fcdf9720}
+.panel{bottom:76px;padding:9px;max-width:min(320px,90vw)}
+#places button{display:block;width:100%;padding:9px 14px;border:0;background:transparent;text-align:left;white-space:nowrap}
+#places button:hover,#places button[aria-current=location]{background:#e8daa81c}
+#guide{font-size:13px;line-height:1.6;padding:17px 19px}
+#guide p{margin:.5em 0 0;color:#e1dac9}
+.sun{display:block;padding:9px 14px 3px;border-top:1px solid #c4ae804a;font-size:12px;color:#ddc9a6}.sun output{float:right}.sun input{display:block;width:100%;accent-color:#c8a670;margin:8px 0}
+#pad,#altitude{display:none;right:max(18px,env(safe-area-inset-right))}
+[hidden]{display:none!important}
+@media(pointer:coarse){header{left:12px;top:max(12px,env(safe-area-inset-top));padding:6px 11px 6px 6px}header img{width:28px;height:28px}header small{font-size:11px}h1{font-size:14px}.controls,.panel{left:max(8px,env(safe-area-inset-left))}.controls{bottom:max(12px,env(safe-area-inset-bottom))}.controls button{padding:8px 10px}.panel{bottom:67px}#pad{right:8px;bottom:max(12px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,38px);grid-template-rows:34px 38px;padding:1px}#pad button{padding:0;font-size:20px;min-height:32px;touch-action:none}#pad [data-key=w]{grid-column:2}#pad [data-key=a]{grid-row:2}#pad [data-key=s],#pad [data-key=d]{grid-row:2}#altitude{right:8px;bottom:98px;display:flex}#altitude button{touch-action:none}}
