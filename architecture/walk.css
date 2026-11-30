@@ -27,3 +27,5 @@ button:is(:focus-visible,:hover),button[aria-pressed=true],button[aria-current=l
 #pad,#altitude{display:none;right:max(18px,env(safe-area-inset-right))}
 [hidden]{display:none!important}
 @media(pointer:coarse){header{left:12px;top:max(12px,env(safe-area-inset-top));padding:6px 11px 6px 6px}header img{width:28px;height:28px}header small{font-size:11px}h1{font-size:14px}.controls,.panel{left:max(8px,env(safe-area-inset-left))}.controls{bottom:max(12px,env(safe-area-inset-bottom))}.controls button{padding:8px 10px}.panel{bottom:67px}#pad{right:8px;bottom:max(12px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,38px);grid-template-rows:34px 38px;padding:1px}#pad button{padding:0;font-size:20px;min-height:32px;touch-action:none}#pad [data-key=w]{grid-column:2}#pad [data-key=a]{grid-row:2}#pad [data-key=s],#pad [data-key=d]{grid-row:2}#altitude{right:8px;bottom:98px;display:flex}#altitude button{touch-action:none}}
+
+#guide .source a{color:inherit;text-underline-offset:.17em}
